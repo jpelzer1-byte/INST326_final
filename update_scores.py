@@ -1,6 +1,10 @@
 def update_scores(scores, pig_name, round_num=1):
     """Update the scores after a round and determine if the game is over.
 
+    Primary Author: Kayla Zheng
+    Techniques claimed: Optional parameters and/or keyword arguments; 
+        f-strings containing expressions.
+
     Args:
         scores (dict): A dictionary where keys are player names (str) and
             values are their current scores (int).
