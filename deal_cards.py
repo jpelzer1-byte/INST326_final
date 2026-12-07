@@ -1,6 +1,23 @@
 import random
 
 def deal_cards(deck, num_of_players):
+    """Deal exactly four cards to each player from a shuffled deck.
+
+    Args:
+        deck (list of dict): A list of card dictionaries, each with a 'rank' and
+            'suit'. 
+        num_of_players (int): The total number of players at the table.
+
+    Raises:
+        ValueError: If there are not enough cards in the deck to deal to all
+            players.
+
+    Returns:
+        list of lists: A list where each inner list represents a player's hand.
+        
+    Side effects:
+        Shuffles the deck and removes cards from it.
+    """
     random.shuffle(deck)
     
     cards_needed = num_of_players * 4
