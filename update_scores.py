@@ -9,6 +9,10 @@ def update_scores(scores, pig_name, round_num=1):
         
     Returns: 
         dict: The updated scores dictionary.
+        
+    Side effects:
+        Modifies the scores dictionary by adding a point to the Pig.
+        Prints the round results and updated scores to the console.
     """
     scores[pig_name] += 1
     
