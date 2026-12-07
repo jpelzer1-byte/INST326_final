@@ -3,6 +3,8 @@ import random
 def deal_cards(deck, num_of_players):
     """Deal exactly four cards to each player from a shuffled deck.
 
+    Primary Author: Kayla Zheng
+
     Args:
         deck (list of dict): A list of card dictionaries, each with a 'rank' and
             'suit'. 
