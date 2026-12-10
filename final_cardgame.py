@@ -129,7 +129,7 @@ class Pig:
 
 
 
-    def computer_chooosecard(hand):
+    def computer_chooosecard(self, hand):
         """Choose which card the computer should pass."""
 
         if len(hand) != 4:
@@ -192,7 +192,7 @@ class Pig:
 
     # Round resolution - Josh H.
 
-    def resolve_pig_round(hands, human_name, log_path=None):
+    def resolve_pig_round(self, hands, human_name, log_path=None):
         """Check if any player has four of a kind and finish the round.
 
         Looks through each player's 4 cards to see if all four ranks match. If
@@ -276,7 +276,7 @@ class Pig:
 
     #updates scoreboard - kayla z.
 
-    def update_scores(scores, pig_name, round_num=1):
+    def update_scores(self, scores, pig_name, round_num=1):
         """Update the scores after a round and determine if the game is over.
 
         Primary Author: Kayla Zheng
@@ -311,7 +311,7 @@ class Pig:
 
     #shows leaderboard -jian
 
-    def show_leaderboard(scores):
+    def show_leaderboard(self, scores):
         """Show players from lowest Pig score to highest."""
 
         if not scores:
