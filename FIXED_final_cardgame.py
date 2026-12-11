@@ -283,9 +283,9 @@ class Pig:
         best_score = self.scores[rankings[0]]
         winners = [name for name in rankings if self.scores[name] == best_score]
         if len(winners) == 1:
-            print(f"{winners[0]} wins!")
+            print(f"\n{winners[0]} wins!")
         else:
-            print(f"Tied for first: {', '.join(winners)}")
+            print(f"\nTied for first: {', '.join(winners)}")
 
     #updates scoreboard - kayla z.
 
@@ -336,7 +336,9 @@ class Pig:
 
         ranked_players = sorted(scores, key=lambda name: scores[name])
 
-        print("Leaderboard:")
+        print("\nLeaderboard:")
+        print("----------------------------")
+
         place = 1
 
         for name in ranked_players:
