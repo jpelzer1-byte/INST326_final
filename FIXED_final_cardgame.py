@@ -315,12 +315,12 @@ class Pig:
         print(f"{pig_name} was the last to react and is the pig!")
         print("=============================")
 
-        print("\nCurrent Scores: ")
+        print("\nCurrent Strikes: ")
         print("----------------------------")
         
         for name in scores:
-            print(f" {name}: {scores[name]} points")
-
+            strikes = f"{scores[name]} strike" if scores[name] == 1 else f"{scores[name]} strikes"
+            print(f" {name}: {strikes}")
         return scores
 
 
