@@ -1,5 +1,6 @@
 import json
 import random
+import time
 from pathlib import Path
 
 
@@ -233,34 +234,37 @@ class Pig:
 
                 names = list(hands.keys())
 
-                if human_name in names:
-                    input("\nPress Enter to react: ")
-                    if player_name == human_name:
-                        if names[-1] != human_name:
-                            loser = names[-1]
-                        else:
-                            loser = names[0]
-                    else:
-                        loser = human_name
-                else:
-                    if player_name != names[-1]:
-                        loser = names[-1]
-                    else:
-                        loser = names[0]
+             
+                reaction_times = {}
 
-              #  print("\n" + loser + " lost the round!")
+                for name in names:
+                    if name == player_name:
+                        reaction_times[name] = 0
+                    elif name == human_name:
+                        start = time.monotonic()
+                        input("Press Enter to react: ")
+                        reaction_times[name] = time.monotonic() - start
+                    else:
+                        reaction_times[name] = random.uniform(2.0, 4.0)
+
+                loser = max(reaction_times, key=reaction_times.get)
+
+                print(loser + " lost the round!")
 
                 round_data = {
                     "four_of_a_kind_player": player_name,
                     "rank": rank0,
-                    "loser": loser,
+                    "loser": loser
                 }
+
                 if log_path is None:
                     log_path = Path(__file__).with_name("round_outcomes.json")
+
                 with open(log_path, "a", encoding="utf-8") as f:
                     f.write(json.dumps(round_data) + "\n")
 
                 return loser
+
         return None
 
 
