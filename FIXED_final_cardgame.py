@@ -87,7 +87,22 @@ class Pig:
 
     # Card selection and passing - Kieran
     def player_choose_card(self, hand):
-        """Display the human hand and return the index of the chosen card."""
+        """Displays the player's hand and ask which card they want to pass.
+
+        Primary Author: Kieran Yalla
+        Techniques Claimed: Sequence unpacking
+
+        Args:
+            hand (list of dict): The four cards in the player's hand. 
+            Each card contains a rank and suit.
+
+        Returns:
+            int: The index of the card the player chooses to pass (0-3).
+
+        Side effects:
+            Prints the player's hand and asks for user input.
+            Repeats the prompt if the player enters an invalid response.
+        """
         print(f"\n{self.player}'s hand:")
         print("----------------------------")
 
@@ -104,7 +119,28 @@ class Pig:
             print("Please enter a number from 1 to 4.")
 
     def pass_cards(self, selected_cards):
-        """Move one selected card per player to the previous seat."""
+        """Pass each player's selected card to the player on their left.
+
+        Primary Author: Kieran Yalla
+        Techniques Claimed: Set operations (set difference)
+
+        Args:
+            selected_cards (list of int): The index of the card each
+            player has chosen to pass.
+
+        Returns:
+            list of lists: The updated hands of all players after
+            the cards have been passed.
+
+        Raises:
+            ValueError: If not everyone has selected a card, a player
+            doesnt have four cards, or if a card index is outside
+            the range of 0-3.
+
+        Side effects:
+            Modifies each player's hand by removing their selected
+            card and adding the card received from another player.
+        """
         # Josh P. edit
         player_hands = [self.hands[name] for name in self.players]
 
