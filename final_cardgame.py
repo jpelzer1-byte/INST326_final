@@ -128,7 +128,7 @@ class Pig:
         return player_hands
 
 
-
+# What the bot card to choose card - Jian
     def computer_chooosecard(self, hand):
         """Choose which card the computer should pass."""
 
@@ -325,8 +325,9 @@ class Pig:
 
         for name in ranked_players:
             points = scores[name]
-            print(place, "-", name, "-", points, "points")
-            place += 1
+            strikes = f"{points} strike" if points == 1 else f"{points} strikes"
+            print(place, "-", name, "-", strikes)
+            place += 1 
 
         return ranked_players
 
