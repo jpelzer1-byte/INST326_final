@@ -2,7 +2,7 @@
 Repository for final project in INST326. 
 
 
-## Methods, Authors, and Techniques Demonstrated
+## Attribution Table
 
 | Method/Function | Primary Author | Techniques Demonstrated |
 | --- | --- | --- |
